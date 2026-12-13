@@ -6,6 +6,15 @@
 One-handed browser-tab gestures for the Magic Mouse and trackpad on macOS.
 A small menu-bar app, written in Swift.
 
+<p align="center">
+  <a href="media/magic-touch.mp4">
+    <img src="media/demo.gif" width="800"
+         alt="Two fingers leave the trackpad to press ⌘W; with Magic Touch the hand stays on the trackpad: rest a finger and tap beside it to switch tabs, slide two fingers down to close one">
+  </a>
+  <br>
+  <a href="media/magic-touch.mp4"><b>▶ Watch with sound</b></a> · 28 s
+</p>
+
 | Action | Trackpad | Magic Mouse |
 |---|---|---|
 | Previous tab | Rest a finger, tap another to its left | Rest middle, tap index to its left |
