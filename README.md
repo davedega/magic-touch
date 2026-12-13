@@ -1,6 +1,10 @@
 # Magic Touch
 
-One-handed gestures for the Magic Mouse and trackpad.
+[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+One-handed browser-tab gestures for the Magic Mouse and trackpad on macOS.
+A small menu-bar app, written in Swift.
 
 | Action | Trackpad | Magic Mouse |
 |---|---|---|
@@ -10,10 +14,24 @@ One-handed gestures for the Magic Mouse and trackpad.
 
 Only fires when Safari, Firefox, Chrome, Edge, Arc, Brave, Opera, Vivaldi or Zen is frontmost.
 Elsewhere, touches behave normally.
-On the trackpad, the close slide needs 7 mm of travel and may be up to ~50° off vertical
-(for a hand resting at an angle). The sliding fingers must be, on average, right of the
-resting finger, and the nearer one must start within 45 mm of it; a resting thumb during
-a two-finger scroll can therefore occasionally be mistaken for this gesture.
+On the trackpad, the "resting" index for the close gesture is simply the finger that stays
+put (within 5 mm) while the other two slide; it can land at the same time as them. The
+slide needs 7 mm of travel within 0.6 s and may be up to ~50° off vertical (for a hand
+resting at an angle). The sliding fingers must be, on average, right of the resting finger,
+and the nearer one must start within 45 mm of it; a resting thumb during a two-finger
+scroll can therefore occasionally be mistaken for this gesture.
+
+## Requirements
+
+- macOS 13 Ventura or later
+- Swift 6 toolchain (Xcode 16 or later, or the Command Line Tools)
+- A built-in or Magic trackpad, and/or a Magic Mouse
+
+> [!IMPORTANT]
+> Magic Touch reads raw finger positions through Apple's **private**
+> `MultitouchSupport.framework` (loaded at runtime with `dlopen`). This is the same
+> approach used by other macOS gesture tools, but private APIs are undocumented and can
+> change or break with any macOS update. The app cannot be distributed on the Mac App Store.
 
 ## Install the app
 
@@ -24,6 +42,11 @@ a two-finger scroll can therefore occasionally be mistaken for this gesture.
 A hand icon appears in the menu bar: toggle on/off, see connected devices, open
 **Settings…** (devices, tap speed, resting delay, side distance, browser list) and
 **Open at Login**. The first launch asks for Accessibility permission for *Magic Touch*.
+
+`build-app.sh` signs with the first Apple Development or Developer ID certificate in your
+keychain (override with `SIGN_IDENTITY="…"`), and falls back to ad-hoc signing. With an
+ad-hoc signature macOS treats each rebuild as a new app, so you will have to grant
+Accessibility permission again after every rebuild.
 
 | Menu-bar icon | Meaning |
 |---|---|
@@ -78,3 +101,24 @@ The settings window, enable/disable toggles and catalog consistency tests pick i
 - [x] Close tab gesture
 - [ ] More gestures: refresh, reopen tab, open link in new tab, window, Spaces, letters
 - [ ] 5. Click suppression, onboarding, Developer ID signing + notarization
+
+## Privacy
+
+Magic Touch makes no network connections. Touch data is processed in memory and never
+stored; the only thing it does with it is send a keyboard shortcut (⌘W, tab switching)
+to the frontmost browser. Accessibility permission is needed only to send those
+keystrokes.
+
+## Contributing
+
+Issues and pull requests are welcome. Gesture logic lives in `GestureKit`, which has no
+system dependencies, so most changes can be covered by unit tests (`swift test`). When a
+gesture misfires, `mtprobe gestures --debug` prints why each attempt was or wasn't
+recognised; including that output in an issue helps a lot.
+
+## License
+
+[MIT](LICENSE) © 2026 davedega.
+
+Not affiliated with or endorsed by Apple. Magic Mouse and Magic Trackpad are trademarks
+of Apple Inc.
